@@ -1,4 +1,4 @@
-namespace core;
+namespace db_opensearch_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace db_opensearch;
 
 import std;
-import .internal.core;
+import .internal.db_opensearch_core;
 
 struct SearchIndex {
     max_window: i64     = 10,
@@ -44,6 +44,6 @@ fn query_index(idx: SearchIndex&, req_id: i64, min_score: i64, from_off: i64, si
     for i in 0..idx.count {
         if idx.score[i] >= min_score { hits += 1; }
     }
-    let page = core::page_slice_count(hits, from_off, size);
+    let page = db_opensearch_core::page_slice_count(hits, from_off, size);
     return QueryPage { ok: true, rc: 0, req_id: req_id, total_hits: hits, page_hits: page };
 }
