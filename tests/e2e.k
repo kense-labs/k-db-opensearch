@@ -16,5 +16,8 @@ fn main() {
 
     let empty = db_opensearch::query_index(idx, 103, 99, 0, 2);
     assert(empty.ok && empty.total_hits == 0 && empty.page_hits == 0);
+    // edge coverage
+    let inv = db_opensearch::query_index(idx, 0, 10, 0, 2);
+    assert(!inv.ok && inv.rc == 1 && db_opensearch::opensearch_diagnostic(inv.rc) == "invalid request id");
     print("E2E OK");
 }
