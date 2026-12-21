@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `7d348743ae25bf1386bdcb44e88051db3eead815`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `9832b37a80f8ed9b27730841802f15ba8aa9bf60`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为OpenSearch 索引检索与分页窗口校验，按分值阈值过滤命中并限制 from+size<=max_window，异常保留 request_id。
 - [独立判据及枚举](model.k) 生成 48 个观察值，期望为真的有 27 个，为假的有 21 个。
 - 输入边界为from 0..3、size 0..3、min_score 1..2 与 4 文档索引共 48 组分页查询。
